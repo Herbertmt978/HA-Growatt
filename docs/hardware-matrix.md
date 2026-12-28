@@ -6,11 +6,11 @@ Evidence checked: 2026-09-24.
 
 Results apply only to the hardware, firmware, connection and software listed. The external 0xAHA results use direct Modbus RTU/TCP, not HA Growatt's Shine datalogger TCP proxy. They do not verify HA Growatt readings or controls. A successful read does not prove a control works.
 
-The verified installation uses a MIN 2500TL-XH and a MIC 2000TL-X. The owner
-confirmed both models and their feed pairing; recorded firmware is listed below.
-Both dataloggers are owner-confirmed Growatt ShineWiFi-X; their firmware remains
-unconfirmed. Results apply to this installation. Battery controls have no
-physical qualification here.
+The verified hardware is a MIN 2500TL-XH and a MIC 2000TL-X. Both models and
+their feed pairing are confirmed; recorded firmware is listed below.
+Both dataloggers are confirmed Growatt ShineWiFi-X; their firmware remains
+unconfirmed. Results apply to the tested hardware. Battery controls have no
+physical qualification.
 
 An unlisted model is unverified, not necessarily unsupported. Start with
 [the installation guide](guided-setup.md) and leave experimental controls off.
@@ -44,7 +44,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Firmware:** MIN 2500TL-XH: AL1.0; MIC 2000TL-X: GH1.0, observed in the saved installation readback
 
-**Datalogger:** Growatt ShineWiFi-X on both inverters, owner-confirmed; datalogger firmware unconfirmed
+**Datalogger:** Growatt ShineWiFi-X on both inverters; datalogger firmware unconfirmed
 
 **Connection:** Growatt datalogger TCP proxy
 
@@ -54,7 +54,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Profile guidance:** Retain the installation's working Automatic selection.
 
-**Limits:** The owner confirmed both models and their feed pairing on 22 September 2026. The two feeds jointly preserve 64 measurement entities. Results apply to this installation and the recorded firmware; both dataloggers are owner-confirmed ShineWiFi-X; datalogger firmware remains unconfirmed. No battery control was physically qualified.
+**Limits:** Both models and their feed pairing were confirmed on 22 September 2026. The two feeds jointly preserve 64 measurement entities. Results apply to the tested hardware and the recorded firmware; both dataloggers are confirmed ShineWiFi-X; datalogger firmware remains unconfirmed. No battery control was physically qualified.
 
 - [HA Growatt compatibility checks](https://github.com/Herbertmt978/HA-Growatt/blob/main/docs/compatibility.md)
 - [Verified 0.3.2 release](https://github.com/Herbertmt978/HA-Growatt/releases/tag/v0.3.2)
@@ -71,7 +71,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Datalogger:** One owner-confirmed ShineWiFi-X per inverter; datalogger firmware unconfirmed
 
-**Connection:** Shine datalogger TCP received inside DEV Home Assistant through a temporary transparent TCP relay
+**Connection:** Shine datalogger TCP received inside a test Home Assistant through a temporary transparent TCP relay
 
 **Readings:** Both physical datalogger streams created inverter devices and fresh Home Assistant entities. Both remained connected and updated while Growatt cloud access was blocked. After the block was removed, each session reconnected to the cloud and received cloud replies.
 
@@ -79,7 +79,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Profile guidance:** The default Shine reading profile decoded both feeds without failed measurements.
 
-**Limits:** Tested on 24 September 2026. The loggers still pointed at the production HA address; a temporary TCP relay passed their traffic to the DEV native receiver. This verifies the native receiver, fallback and cloud recovery with real traffic, but not the final logger-to-HA installation step or direct Modbus. The logger firmware remains unconfirmed.
+**Limits:** Tested on 24 September 2026. The loggers kept their existing destination; a temporary TCP relay passed their traffic to the native receiver under test. This verifies the native receiver, fallback and cloud recovery with real traffic, but not the final logger-to-HA installation step or direct Modbus. The logger firmware remains unconfirmed.
 
 - [Native hardware test record](https://github.com/Herbertmt978/HA-Growatt/blob/main/docs/native-hardware-test-2026-09-24.md)
 
@@ -176,7 +176,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Profile guidance:** Keep HA Growatt on Automatic until fresh Shine readings establish a suitable profile.
 
-**Limits:** The published result covers a family and rating range, not every exact variant or firmware. It does not verify the owner's MIC 2000TL-X through this connection; that separate HA Growatt result is listed above.
+**Limits:** The published result covers a family and rating range, not every exact variant or firmware. It does not verify the tested MIC 2000TL-X through this connection; that separate HA Growatt result is listed above.
 
 - [0xAHA supported-model matrix](https://0xaha.github.io/Growatt_ModbusTCP/hardware/models/)
 
@@ -200,7 +200,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Profile guidance:** Do not select experimental HA Growatt controls from this direct Modbus result alone.
 
-**Limits:** 0xAHA's listed range starts at 3000 W, so it does not include the owner's MIN 2500TL-XH. The family result does not establish every exact variant, firmware or Shine TCP path.
+**Limits:** 0xAHA's listed range starts at 3000 W, so it does not include the tested MIN 2500TL-XH. The family result does not establish every exact variant, firmware or Shine TCP path.
 
 - [0xAHA supported-model matrix](https://0xaha.github.io/Growatt_ModbusTCP/hardware/models/)
 
@@ -249,7 +249,7 @@ An unlisted model is unverified, not necessarily unsupported. Start with
 
 **Profile guidance:** Choose min-three-string-v124 only when the exact inverter uses Growatt's TL-X/TL-XH V1.24 3000-series input table and has three PV strings. Check readings against the inverter before using them in Energy.
 
-**Limits:** 0xAHA reports hardware-tested MIN 7000–10000TL-X and MIN TL-XH families, but those tests use its own direct Modbus implementation. They do not verify HA Growatt, every rating or firmware, and do not include the owner's MIN 2500TL-XH. The 5201 device code does not prove three connected strings, so Auto keeps the base MIN profile. UDP and serial RTU checks are synthetic only. A ShineWiFi-X upload does not provide this direct connection by itself.
+**Limits:** 0xAHA reports hardware-tested MIN 7000–10000TL-X and MIN TL-XH families, but those tests use its own direct Modbus implementation. They do not verify HA Growatt, every rating or firmware, and do not include the tested MIN 2500TL-XH. The 5201 device code does not prove three connected strings, so Auto keeps the base MIN profile. UDP and serial RTU checks are synthetic only. A ShineWiFi-X upload does not provide this direct connection by itself.
 
 - [Growatt Protocol II V1.24, input register tables](https://www.amosplanet.org/wp-content/uploads/2023/06/Growatt-Inverter-Modbus-RTU-Protocol_II-V1_24-English.pdf)
 - [0xAHA supported-model matrix](https://0xaha.github.io/Growatt_ModbusTCP/hardware/models/)

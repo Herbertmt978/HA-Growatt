@@ -68,7 +68,7 @@ input-register tables. They reuse this project's existing read-only Modbus TCP
 scanner and do not contain code from another integration. The separation
 between MIC and MIN layouts matters: the same register number can mean a
 different quantity on the two devices. The direct receiver has synthetic TCP
-gateway tests, but no claimed physical Modbus qualification for the owner's
+gateway tests, but no claimed physical Modbus qualification for the tested
 ShineWiFi-X devices.
 
 The serial RTU and UDP transports follow the published

@@ -17,9 +17,9 @@ Real captures and installation details remain outside this repository.
 | Configuration | INI settings, environment overrides, app options, time zones, buffered publication, native MQTT, optional destinations, custom layouts and extension settings are covered. |
 | Python and Linux | The 0.7.0 source passes 3,103 tests on Python 3.12, 3.13 and 3.14, plus lint and package builds. The installed Linux Python 3.13 image also passes all 3,103 tests. |
 | Container platforms | amd64, arm64, arm/v7 and 386 images pass installed-package decoding, real proxy/server connections, passive health, SIGTERM shutdown and Linux capture probes. |
-| Native Home Assistant | An isolated instance on HAOS-DEV accepts the old and new discovery records with the same 64 entity identities, values, units and classes. Full discovery and cleanup, MQTT reload/birth, broker restart and Core restart pass. Recorder retains history and the expected statistic metadata. |
+| Native Home Assistant | An isolated development instance accepts the old and new discovery records with the same 64 entity identities, values, units and classes. Full discovery and cleanup, MQTT reload/birth, broker restart and Core restart pass. Recorder retains history and the expected statistic metadata. |
 | Physical installation | Ninety daylight frames from both inverters match the previous decoder, with no mismatches. Both fresh MQTT states match. The 64 discovery records retain their identities and metadata; the freshness label becomes “Last data push”. |
-| HA-only connection routes | Disposable Home Assistant checks cover native Shine controls, output isolation, diagnostics, Modbus polling, stable device identities and quiet restart recovery. Both physical ShineWiFi-X streams reached the DEV native receiver through a temporary transparent relay, including a cloud outage and recovery; see the [hardware test](native-hardware-test-2026-09-24.md). The loggers have not been permanently redirected, and no physical direct Modbus endpoint has been confirmed. TCP, UDP and serial Modbus checks use test gateways. |
+| HA-only connection routes | Disposable Home Assistant checks cover native Shine controls, output isolation, diagnostics, Modbus polling, stable device identities and quiet restart recovery. Both physical ShineWiFi-X streams reached the native receiver under test through a temporary transparent relay, including a cloud outage and recovery; see the [hardware test](native-hardware-test-2026-09-24.md). The loggers have not been permanently redirected, and no physical direct Modbus endpoint has been confirmed. TCP, UDP and serial Modbus checks use test gateways. |
 
 ## Layouts and identifiers
 
@@ -67,9 +67,9 @@ logs do not provide the inverter fields required by PVOutput.
 Native Home Assistant migration and restart checks pass, including entity
 identity, history, statistics, full-profile changes and broker reconnection.
 The app also passes native Supervisor installation, protected-options startup
-and restart checks on HAOS-DEV.
+and restart checks on a development instance.
 
-After promotion, verify fresh readings from both inverters, continued cloud
+After promotion, verify fresh readings from every inverter, continued cloud
 forwarding and the existing Home Assistant entities. Keep the previous service
 and its rollback material until verification completes. Archive the old fork
 only after successful replacement.

@@ -108,7 +108,7 @@ one chosen block of up to 32 input or holding registers from an unfamiliar
 device. It creates disabled diagnostic entities with raw numbers, never energy
 sensors, and does not save those values for restart recovery. Raw registers
 may contain identifiers or settings; keep them private. Neither route has
-been physically checked on this installation.
+been physically checked yet.
 
 For a gateway that cannot answer 32-word reads, reduce the maximum block size
 in the integration's connection options. Request delay and timeout can also be
@@ -213,8 +213,8 @@ firmware is unconfirmed. Both working feeds decode through the MOD layout.
 On 24 September 2026, both physical logger streams also produced live devices
 and readings in the native Home Assistant receiver. They kept updating during
 a controlled Growatt cloud outage and reconnected after cloud access returned.
-The loggers were routed to DEV through a temporary transparent TCP relay, so
-their final destination settings were not changed. See the
+The loggers were routed through a temporary transparent TCP relay, so their
+final destination settings were not changed. See the
 [native hardware test](docs/native-hardware-test-2026-09-24.md) for the results
 and limits.
 
@@ -222,7 +222,7 @@ The [hardware matrix](docs/hardware-matrix.md) distinguishes our physical
 checks, manufacturer documentation and results reported by other projects.
 Other model families have protocol coverage, but that is not a claim that we
 have tested every inverter or firmware. Battery controls have not been
-physically qualified on this installation.
+physically qualified.
 
 Some Shine dataloggers use session-key encryption that this service cannot
 decode. Check the [hardware support guide](docs/hardware-support.md) before
@@ -258,8 +258,8 @@ existing Shine and MQTT routes are unchanged. See the [0.9.0 notes](docs/release
 
 ## Version 0.8.0
 
-The native Shine receiver shipped in 0.7.0 was checked on the owner's MIN
-2500TL-XH and MIC 2000TL-X through a temporary transparent relay on DEV. Both
+The native Shine receiver shipped in 0.7.0 was checked with a MIN
+2500TL-XH and a MIC 2000TL-X through a temporary transparent relay. Both
 feeds kept updating during a controlled Growatt cloud outage and cloud
 forwarding reconnected afterwards. The dataloggers were not permanently
 redirected; see the [hardware test](docs/native-hardware-test-2026-09-24.md).
@@ -267,7 +267,7 @@ redirected; see the [hardware test](docs/native-hardware-test-2026-09-24.md).
 Direct Modbus now offers read-only TCP, UDP and serial RTU connections,
 conservative MIN/MIC auto-selection, additional documented profiles and an
 optional faster power reading. The new transport and model checks use test
-gateways; this installation has no confirmed direct Modbus endpoint. An
+gateways; no direct Modbus endpoint has been confirmed on that hardware. An
 opt-in Shine diagnostic counts unfamiliar packet shapes without exposing
 unknown bytes or values. See the [0.8.0 notes](docs/releases/0.8.0.md).
 
