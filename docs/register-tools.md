@@ -135,7 +135,7 @@ firmware, gateway, software, read ranges and which blocks responded; do not
 attach this unredacted file. The separate serial-redacted packet replay covers
 Shine traffic but does not turn unsupported packets into decoded measurements.
 
-The owner's MIC 2000TL-X and MIN 2500TL-XH already have verified HA Growatt
+The tested MIC 2000TL-X and MIN 2500TL-XH already have verified HA Growatt
 Shine telemetry. Their ShineWiFi-X dataloggers have not yet been confirmed as
 offering a separate direct Modbus TCP endpoint. The app's existing holding
 register inspector remains the read-only check for those live Shine sessions.

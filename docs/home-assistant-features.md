@@ -133,7 +133,7 @@ temperature, fault, warning and derating codes. A missing diagnostic block
 does not discard the core solar reading. The published
 [0xAHA model matrix](https://0xaha.github.io/Growatt_ModbusTCP/hardware/models/)
 reports related hardware using its own integration; it does not verify this
-HA Growatt profile or the owner's 2500 W MIN. Check the actual readings against
+HA Growatt profile or the tested 2500 W MIN. Check the actual readings against
 the inverter before selecting them in Energy.
 
 The separately selected `tl3-three-phase-v139` profile follows the published

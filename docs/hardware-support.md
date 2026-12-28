@@ -10,7 +10,7 @@ owners tested HA Growatt.
 
 | Hardware or behaviour | Evidence | Treatment in HA Growatt |
 | --- | --- | --- |
-| Existing two-inverter installation | The earlier production migration verified both feeds, all 64 rendered sensor strings and retained registry/history/statistics identities. | Existing telemetry remains supported. This does not qualify battery controls. |
+| MIN and MIC on two Shine feeds | An earlier migration verified both feeds, all 64 rendered sensor strings and retained registry/history/statistics identities. | Existing telemetry remains supported. This does not qualify battery controls. |
 | SPH/SPA schedule blocks | The manufacturer documents three charging periods at 1100–1108 and three discharge periods at 1080–1088. | Explicit SPH/SPA control profile and experimental-controls option required. Read all three values, write the whole period once, then verify it. |
 | SPA3000TL BL through Shine datalogger | Fez's issue reports successful setting reads, incomplete or inconsistent writes, and later confirmation timeouts. Its latest correction still awaited the reporter's confirmation when checked. | Do not label this combination hardware-verified. Repeat confirmation reads only; a failed write is never silently retried. |
 | MID 25KTL3-XH, protocol 2.02, through a Modbus gateway | A community report confirms charge stop at register 3048 and discharge reserve at 3067 through measured battery behaviour. It also identifies ineffective SPH-register writes. | Separate MOD/MID TL3-XH control profile. Never expose the SPH battery block on MOD/MIN. Additional controls remain opt-in because the datalogger path is not established by that report. |

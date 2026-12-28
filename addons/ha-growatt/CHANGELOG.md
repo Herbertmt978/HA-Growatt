@@ -12,8 +12,8 @@ Read-only tuning and profile changes remain available on the original entry.
 The optional Home Assistant integration adds read-only serial RTU and UDP
 Modbus connections, documented register profiles and an optional faster power
 reading. The existing app route and MQTT entities keep their current setup.
-The native Shine receiver shipped in 0.7.0 was checked with both owner-owned
-inverters on DEV Home Assistant. No direct Modbus connection was available for
+The native Shine receiver shipped in 0.7.0 was checked with two physical
+inverters. No direct Modbus connection was available for
 a physical check.
 
 # 0.7.0
@@ -68,9 +68,9 @@ controls. The support page explains controls waiting for readback and the
 remaining experimental limits. Correcting a model cancels commands queued
 under the previous selection without discarding saved readings.
 
-The hardware matrix now records the owner's MIN 2500TL-XH, MIC 2000TL-X and two
+The hardware matrix now records the tested MIN 2500TL-XH, MIC 2000TL-X and two
 ShineWiFi-X loggers. Logger firmware and physical battery-control support remain
-unconfirmed. Battery controls are not physically qualified on this installation.
+unconfirmed. Battery controls are not physically qualified.
 
 Fresh readings now have clock checks, readable operating states and supported
 MIC fault descriptions. Stale overnight readings wait for new data. The support
