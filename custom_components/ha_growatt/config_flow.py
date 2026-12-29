@@ -20,37 +20,30 @@ _SAFE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
 _CONTROL_MODELS = ("auto", "sph", "spa", "min_tl_xh", "mod_tl3_xh")
 
 
-def gateway_host(value):
-    if (
-        not isinstance(value, str)
-        or not value
-        or len(value) > 253
-        or any(character.isspace() or character in "/\\@" for character in value)
-    ):
-        raise vol.Invalid("Enter a gateway hostname or IP address")
-    return value
-
-
-def investigation_range(values):
-    if values["investigation_start"] + values["investigation_count"] > 65536:
-        raise vol.Invalid("The raw investigation block must end by address 65535")
-    return values
-
-
-def modbus_connection(values):
+def modbus_errors(values):
+    """Return form errors for rules a schema that Home Assistant can draw cannot hold."""
+    errors = {}
     host = values["host"]
     if values["transport"] == "serial":
         serial_path = (
             re.fullmatch(r"/dev/[A-Za-z0-9_./-]+", host) and ".." not in host.split("/")
         ) or re.fullmatch(r"COM[1-9][0-9]*", host, re.I)
         if not serial_path or len(host) > 253:
-            raise vol.Invalid("Enter a local /dev serial path or COM port")
-    else:
-        gateway_host(host)
+            errors["host"] = "invalid_serial_path"
+    elif (
+        not host
+        or len(host) > 253
+        or any(character.isspace() or character in "/\\@" for character in host)
+    ):
+        errors["host"] = "invalid_gateway_host"
+    if "identity" in values and not _SAFE_ID.match(values["identity"]):
+        errors["identity"] = "invalid_identity"
     fast = values["fast_power_interval"]
     if fast and (fast < 5 or fast >= values["interval"]):
-        raise vol.Invalid("Fast power polling must be 5 seconds or more and below full polling")
-    return investigation_range(values)
+        errors["fast_power_interval"] = "invalid_fast_power_interval"
+    if values["investigation_start"] + values["investigation_count"] > 65536:
+        errors["investigation_count"] = "invalid_investigation_range"
+    return errors
 
 
 async def app_connection_note(hass):
@@ -128,60 +121,55 @@ def direct_schema(values=None):
 
 def modbus_schema(values=None):
     values = values or {}
-    return vol.All(
-        vol.Schema(
-            {
-                vol.Required("host", default=values.get("host", "")): str,
-                vol.Optional("transport", default=values.get("transport", "tcp")): vol.In(
-                    ["tcp", "udp", "serial"]
-                ),
-                vol.Optional("udp_framing", default=values.get("udp_framing", "socket")): vol.In(
-                    ["socket", "rtu"]
-                ),
-                vol.Optional("baudrate", default=values.get("baudrate", 9600)): vol.In(
-                    [2400, 4800, 9600, 19200, 38400, 57600, 115200]
-                ),
-                vol.Optional("parity", default=values.get("parity", "N")): vol.In(["N", "E", "O"]),
-                vol.Optional("stopbits", default=values.get("stopbits", 1)): vol.In([1, 2]),
-                vol.Optional("port", default=values.get("port", 502)): vol.All(
-                    vol.Coerce(int), vol.Range(min=1, max=65535)
-                ),
-                vol.Optional("unit", default=values.get("unit", 1)): vol.All(
-                    vol.Coerce(int), vol.Range(min=1, max=247)
-                ),
-                vol.Required("identity", default=values.get("identity", "growatt_modbus")): vol.All(
-                    str, vol.Match(_SAFE_ID)
-                ),
-                vol.Optional("profile", default=values.get("profile", "min-3000-v124")): vol.In(
-                    PROFILE_CHOICES
-                ),
-                vol.Optional("interval", default=values.get("interval", 60)): vol.All(
-                    vol.Coerce(int), vol.Range(min=30, max=3600)
-                ),
-                vol.Optional(
-                    "fast_power_interval", default=values.get("fast_power_interval", 0)
-                ): vol.All(vol.Coerce(int), vol.Range(min=0, max=300)),
-                vol.Optional("timeout", default=values.get("timeout", 3)): vol.All(
-                    vol.Coerce(float), vol.Range(min=0.5, max=10)
-                ),
-                vol.Optional("request_delay", default=values.get("request_delay", 1)): vol.All(
-                    vol.Coerce(float), vol.Range(min=0.5, max=10)
-                ),
-                vol.Optional("block_words", default=values.get("block_words", 32)): vol.All(
-                    vol.Coerce(int), vol.Range(min=4, max=32)
-                ),
-                vol.Optional(
-                    "investigation_kind", default=values.get("investigation_kind", "input")
-                ): vol.In(["input", "holding"]),
-                vol.Optional(
-                    "investigation_start", default=values.get("investigation_start", 0)
-                ): vol.All(vol.Coerce(int), vol.Range(min=0, max=65535)),
-                vol.Optional(
-                    "investigation_count", default=values.get("investigation_count", 32)
-                ): vol.All(vol.Coerce(int), vol.Range(min=1, max=32)),
-            }
-        ),
-        modbus_connection,
+    return vol.Schema(
+        {
+            vol.Required("host", default=values.get("host", "")): str,
+            vol.Optional("transport", default=values.get("transport", "tcp")): vol.In(
+                ["tcp", "udp", "serial"]
+            ),
+            vol.Optional("udp_framing", default=values.get("udp_framing", "socket")): vol.In(
+                ["socket", "rtu"]
+            ),
+            vol.Optional("baudrate", default=values.get("baudrate", 9600)): vol.In(
+                [2400, 4800, 9600, 19200, 38400, 57600, 115200]
+            ),
+            vol.Optional("parity", default=values.get("parity", "N")): vol.In(["N", "E", "O"]),
+            vol.Optional("stopbits", default=values.get("stopbits", 1)): vol.In([1, 2]),
+            vol.Optional("port", default=values.get("port", 502)): vol.All(
+                vol.Coerce(int), vol.Range(min=1, max=65535)
+            ),
+            vol.Optional("unit", default=values.get("unit", 1)): vol.All(
+                vol.Coerce(int), vol.Range(min=1, max=247)
+            ),
+            vol.Required("identity", default=values.get("identity", "growatt_modbus")): str,
+            vol.Optional("profile", default=values.get("profile", "min-3000-v124")): vol.In(
+                PROFILE_CHOICES
+            ),
+            vol.Optional("interval", default=values.get("interval", 60)): vol.All(
+                vol.Coerce(int), vol.Range(min=30, max=3600)
+            ),
+            vol.Optional(
+                "fast_power_interval", default=values.get("fast_power_interval", 0)
+            ): vol.All(vol.Coerce(int), vol.Range(min=0, max=300)),
+            vol.Optional("timeout", default=values.get("timeout", 3)): vol.All(
+                vol.Coerce(float), vol.Range(min=0.5, max=10)
+            ),
+            vol.Optional("request_delay", default=values.get("request_delay", 1)): vol.All(
+                vol.Coerce(float), vol.Range(min=0.5, max=10)
+            ),
+            vol.Optional("block_words", default=values.get("block_words", 32)): vol.All(
+                vol.Coerce(int), vol.Range(min=4, max=32)
+            ),
+            vol.Optional(
+                "investigation_kind", default=values.get("investigation_kind", "input")
+            ): vol.In(["input", "holding"]),
+            vol.Optional(
+                "investigation_start", default=values.get("investigation_start", 0)
+            ): vol.All(vol.Coerce(int), vol.Range(min=0, max=65535)),
+            vol.Optional(
+                "investigation_count", default=values.get("investigation_count", 32)
+            ): vol.All(vol.Coerce(int), vol.Range(min=1, max=32)),
+        }
     )
 
 
@@ -282,7 +270,8 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_modbus(self, user_input=None):
-        if user_input is not None:
+        errors = {}
+        if user_input is not None and not (errors := modbus_errors(user_input)):
             await self.async_set_unique_id(f"ha_growatt_modbus_{user_input['identity']}")
             self._abort_if_unique_id_configured()
             return self.async_create_entry(
@@ -290,7 +279,11 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
                 data={"mode": "modbus", **user_input},
                 options=DEFAULTS,
             )
-        return self.async_show_form(step_id="modbus", data_schema=modbus_schema())
+        return self.async_show_form(
+            step_id="modbus",
+            data_schema=self.add_suggested_values_to_schema(modbus_schema(), user_input),
+            errors=errors,
+        )
 
     @staticmethod
     @callback
@@ -312,11 +305,14 @@ class Options(config_entries.OptionsFlow):
     async def async_step_modbus_options(self, user_input=None):
         options = dict(self.config_entry.options)
         values = dict(self.config_entry.data) | options
-        data_schema = vol.All(
-            vol.Schema({**schema(values).schema, **modbus_options_schema(values).schema}),
-            modbus_connection,
-        )
+        data_schema = vol.Schema({**schema(values).schema, **modbus_options_schema(values).schema})
         if user_input is not None:
+            if errors := modbus_errors(user_input):
+                return self.async_show_form(
+                    step_id="modbus_options",
+                    data_schema=self.add_suggested_values_to_schema(data_schema, user_input),
+                    errors=errors,
+                )
             if modbus_connection_changed(values, values | user_input):
                 return self.async_show_form(
                     step_id="modbus_options",

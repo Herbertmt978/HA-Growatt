@@ -250,12 +250,13 @@ check the [compatibility record](docs/compatibility.md) before retiring the old 
 
 ## Version 0.9.1
 
-A maintenance release for the Home Assistant Marketplace, which replaced HACS in
-Home Assistant 2026.11. The manifest gives the integration's category and
-connection types, and the setup guide links to the Marketplace. Cloud recovery
-set to check in under 30 seconds no longer waits on a host that has only just
-started. Readings, entities, settings and MQTT topics are unchanged. See the
-[0.9.1 notes](docs/releases/0.9.1.md).
+Direct Modbus setup and its options open again; in 0.9.0 both forms failed with a
+server error in Home Assistant's interface. The release also updates HA Growatt
+for the Home Assistant Marketplace, which replaced HACS in 2026.11: the manifest
+gives the integration's category and connection types, and the setup guide links
+to the Marketplace. Cloud recovery set to check in under 30 seconds no longer
+waits on a host that has only just started. Readings, entities, settings and MQTT
+topics are unchanged. See the [0.9.1 notes](docs/releases/0.9.1.md).
 
 ## Version 0.9.0
 
@@ -408,7 +409,8 @@ inverters in the installation being replaced.
 The native [feature](tests/ha_feature_probe.py) and
 [reliability](tests/ha_reliability_probe.py) probes exercise real MQTT, entities,
 controls, Repairs, reload, unload and history adoption in a disposable
-Home Assistant instance.
+Home Assistant instance. The [forms](tests/ha_forms_probe.py) probe opens every
+setup and options form through the web API, as a browser does.
 
 To inspect an extracted and reassembled binary TCP stream without publishing:
 
