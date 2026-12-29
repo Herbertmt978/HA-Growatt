@@ -8,7 +8,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Herbertmt978/HA-Growatt?display_name=tag&sort=semver)](https://github.com/Herbertmt978/HA-Growatt/releases/latest)
 [![Home Assistant app](https://img.shields.io/badge/Home_Assistant-App-18BCF2?logo=home-assistant&logoColor=white)](#quick-start)
-[![HACS custom repository](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Herbertmt978&repository=HA-Growatt&category=integration)
+[![Marketplace custom repository](https://img.shields.io/badge/Marketplace-Custom-41BDF5?logo=home-assistant&logoColor=white)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Herbertmt978&repository=HA-Growatt&category=integration)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue)](LICENSE)
 
@@ -56,12 +56,17 @@ not silently move their entities or history.
 
 ### Integration only: one Home Assistant installation
 
-Add this repository to HACS as a custom **Integration** repository, download
-**HA Growatt**, and restart Home Assistant. Under **Settings → Devices &
-services → Add integration**, choose **HA Growatt → Receive dataloggers in Home
-Assistant**. Keep the automatic profile and cloud forwarding defaults unless
-your hardware needs something different. The integration downloads its pinned
-receiver library from the matching release.
+Open **Settings → Marketplace**, select **Add from link** and enter
+`https://github.com/Herbertmt978/HA-Growatt`. Home Assistant asks you to connect
+GitHub if you have not done so. Install **HA Growatt**, then restart Home
+Assistant if asked. Before Home Assistant 2026.11, add the same address to HACS
+as a custom **Integration** repository, download **HA Growatt** and restart.
+HACS downloads carry over to the Marketplace when you upgrade Home Assistant.
+
+Under **Settings → Devices & services → Add integration**, choose **HA Growatt
+→ Receive dataloggers in Home Assistant**. Keep the automatic profile and cloud
+forwarding defaults unless your hardware needs something different. The
+integration downloads its pinned receiver library from the matching release.
 
 Point each ShineWiFi datalogger at Home Assistant's stable LAN address and the
 selected TCP port, normally **5279**. Only one receiver can use a port: stop an
@@ -156,9 +161,9 @@ The [guided setup guide](docs/guided-setup.md) covers these checks in more detai
 <details>
 <summary><b>Add the optional companion integration</b></summary>
 
-Add this repository to HACS with category **Integration**, download **HA Growatt**
-and restart Home Assistant. Then open **Settings → Devices & services → Add
-integration** and select **HA Growatt**.
+Install **HA Growatt** from the Marketplace as described under [Integration
+only](#integration-only-one-home-assistant-installation). Then open **Settings
+→ Devices & services → Add integration** and select **HA Growatt**.
 
 For a manual installation, copy the [integration directory](custom_components/ha_growatt)
 into /config/custom_components/ha_growatt, restart Home Assistant and add the
@@ -377,7 +382,7 @@ The workflow only queues the merge; it does not approve reviews or bypass
 protection. Before queueing, an active change-requesting review keeps the pull
 request manual until that reviewer approves or dismisses it. The workflow does
 not monitor reviews submitted after auto-merge is queued; GitHub still waits
-for every required test, HACS and Home Assistant check, and required review
+for every required test, Marketplace and Home Assistant check, and required review
 conversations to be resolved. Major and prerelease updates, groups, packaging
 and build tools (including setuptools), Jinja templates, runtime dependencies,
 and all other changes stay manual.

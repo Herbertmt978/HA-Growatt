@@ -84,10 +84,10 @@ function showSetupStep(focus = false) {
   } else {
     setupParagraph("In Settings → Devices & services → MQTT, check that every expected inverter has fresh measurement entities. This confirms the Home Assistant side of discovery. The app's checks alone cannot confirm the contents of your dashboard.");
     setupReview("entities", "I have checked the inverter entities in Home Assistant.");
-    setupParagraph("The optional companion adds daylight-aware Repairs and history tools. HACS installs the companion; this app still receives datalogger traffic and publishes readings. Download the companion from HACS, restart Home Assistant, then add HA Growatt under Devices & services.");
+    setupParagraph("The optional companion adds daylight-aware Repairs and history tools. The Home Assistant Marketplace installs the companion (HACS before Home Assistant 2026.11); this app still receives datalogger traffic and publishes readings. Install the companion, restart Home Assistant if asked, then add HA Growatt under Devices & services.");
     const companionLinks = setupNode("p");
     companionLinks.append(
-      setupHomeAssistantLink("Open HA Growatt in HACS", "https://my.home-assistant.io/redirect/hacs_repository/?owner=Herbertmt978&repository=HA-Growatt&category=integration"),
+      setupHomeAssistantLink("Open HA Growatt in the Marketplace", "https://my.home-assistant.io/redirect/hacs_repository/?owner=Herbertmt978&repository=HA-Growatt&category=integration"),
       setupNode("span", " · "),
       setupHomeAssistantLink("Add the companion integration", "https://my.home-assistant.io/redirect/config_flow_start/?domain=ha_growatt"),
     );

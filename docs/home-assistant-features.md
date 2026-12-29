@@ -10,8 +10,9 @@ version 0.9.0 of both the integration and receiver wheel.
 
 ## Integration-only installation
 
-From version 0.6.0, install the repository as a custom HACS integration or copy
-`custom_components/ha_growatt` into Home Assistant. Home Assistant downloads
+From version 0.6.0, add the repository to the Marketplace with **Add from link**
+(HACS before Home Assistant 2026.11) or copy `custom_components/ha_growatt` into
+Home Assistant. Home Assistant downloads
 the matching receiver wheel from the release, so it needs internet access for
 the first installation or upgrade. Add **HA Growatt** under Devices & services
 and choose **Receive dataloggers in Home Assistant**. Select the TCP port, cloud
@@ -426,8 +427,9 @@ verification. Development does not change settings on the household inverters.
 
 ## Optional native Home Assistant companion
 
-Add this repository to HACS as an **Integration**, download HA Growatt, restart
-Home Assistant and add **HA Growatt** under Devices & services. The app, MQTT
+Add this repository to the Marketplace with **Add from link** (HACS before Home
+Assistant 2026.11), install HA Growatt, restart Home Assistant if asked and add
+**HA Growatt** under Devices & services. The app, MQTT
 integration and companion must use the same broker. The companion needs no new
 credentials and does not listen for dataloggers or create measurement sensors.
 The setup form reports whether a fresh app status arrived through Home

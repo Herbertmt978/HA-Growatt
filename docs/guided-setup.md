@@ -50,10 +50,12 @@ binds the same port. See [migration](installation.md) for the existing formats.
   Energy coverage. Do not add component totals if another selected sensor already
   includes them. Power in W/kW is not accumulated energy in kWh.
 - **Finish:** confirm the measurement entities in Home Assistant's MQTT integration.
-  The optional HACS companion adds Repairs and history tools; the app still runs
-  the datalogger connection. It adds no duplicate measurement sensors. Use the
-  guide's **Open HA Growatt in HACS** link, restart Home Assistant after the
-  download, then select **Add the companion integration**. Its setup form checks
+  The optional companion from the Marketplace adds Repairs and history tools; the
+  app still runs the datalogger connection. It adds no duplicate measurement
+  sensors. Use the guide's **Open HA Growatt in the Marketplace** link, install
+  it and restart Home Assistant if asked, then select **Add the companion
+  integration**. Before Home Assistant 2026.11 the link opens HACS, which always
+  needs a restart after the download. The companion's setup form checks
   for a fresh app status on Home Assistant's MQTT broker. If none arrives,
   check the app and broker settings; the companion can still be added while
   the app is restarting.

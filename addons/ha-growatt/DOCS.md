@@ -51,7 +51,8 @@ Cloud forwarding now recovers automatically after a valid cloud heartbeat and a
 quiet period between commands. `cloud_recovery_seconds` defaults to 300; zero
 disables probing. `settings_refresh_seconds` defaults to 300; zero makes settings
 reads manual. Buffered records can produce events through the optional HA Growatt
-companion integration, installed from this repository with HACS.
+companion integration, installed from this repository through the Marketplace
+(HACS before Home Assistant 2026.11).
 
 The web UI refreshes checks automatically, separates announcement warnings from
 failed measurements and offers a bounded support capture without payloads. Enter
