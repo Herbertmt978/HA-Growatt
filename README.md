@@ -38,8 +38,8 @@ not silently move their entities or history.
 > [!NOTE]
 > **Release status:** The badge above shows the latest published version. The
 > reviewed Shine capture evidence and the direct-Modbus identity safeguard need
-> the matching 0.9.0 integration and receiver wheel. Existing app installations
-> can update without changing their setup.
+> version 0.9.0 or later of the integration and its matching receiver wheel.
+> Existing app installations can update without changing their setup.
 
 ## Quick start
 
@@ -248,6 +248,16 @@ does not establish a successful migration.
 Follow the [installation and migration instructions](docs/installation.md) and
 check the [compatibility record](docs/compatibility.md) before retiring the old service.
 
+## Version 0.9.1
+
+Direct Modbus setup and its options open again; in 0.9.0 both forms failed with a
+server error in Home Assistant's interface. The release also updates HA Growatt
+for the Home Assistant Marketplace, which replaced HACS in 2026.11: the manifest
+gives the integration's category and connection types, and the setup guide links
+to the Marketplace. Cloud recovery set to check in under 30 seconds no longer
+waits on a host that has only just started. Readings, entities, settings and MQTT
+topics are unchanged. See the [0.9.1 notes](docs/releases/0.9.1.md).
+
 ## Version 0.9.0
 
 The private capture's shareable report now highlights changing two-byte
@@ -399,7 +409,8 @@ inverters in the installation being replaced.
 The native [feature](tests/ha_feature_probe.py) and
 [reliability](tests/ha_reliability_probe.py) probes exercise real MQTT, entities,
 controls, Repairs, reload, unload and history adoption in a disposable
-Home Assistant instance.
+Home Assistant instance. The [forms](tests/ha_forms_probe.py) probe opens every
+setup and options form through the web API, as a browser does.
 
 To inspect an extracted and reassembled binary TCP stream without publishing:
 

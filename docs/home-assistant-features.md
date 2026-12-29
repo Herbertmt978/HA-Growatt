@@ -6,7 +6,7 @@ Battery controls and schedules remain experimental and disabled by default;
 see the hardware evidence below.
 
 The reviewed Shine capture evidence and direct-Modbus identity safeguard need
-version 0.9.0 of both the integration and receiver wheel.
+version 0.9.0 or later of both the integration and receiver wheel.
 
 ## Integration-only installation
 
