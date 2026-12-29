@@ -1,3 +1,10 @@
+# 0.9.1
+
+The setup guide now links to the Home Assistant Marketplace for the optional
+companion. If `cloud_recovery_seconds` is set below 30, the first recovery no longer
+waits for the host to have been running for 30 seconds. The default of 300 was not
+affected. Readings, entities, settings and MQTT topics are unchanged.
+
 # 0.9.0
 
 The shareable packet report now points to changing two-byte positions in

@@ -38,8 +38,8 @@ not silently move their entities or history.
 > [!NOTE]
 > **Release status:** The badge above shows the latest published version. The
 > reviewed Shine capture evidence and the direct-Modbus identity safeguard need
-> the matching 0.9.0 integration and receiver wheel. Existing app installations
-> can update without changing their setup.
+> version 0.9.0 or later of the integration and its matching receiver wheel.
+> Existing app installations can update without changing their setup.
 
 ## Quick start
 
@@ -247,6 +247,15 @@ does not establish a successful migration.
 
 Follow the [installation and migration instructions](docs/installation.md) and
 check the [compatibility record](docs/compatibility.md) before retiring the old service.
+
+## Version 0.9.1
+
+A maintenance release for the Home Assistant Marketplace, which replaced HACS in
+Home Assistant 2026.11. The manifest gives the integration's category and
+connection types, and the setup guide links to the Marketplace. Cloud recovery
+set to check in under 30 seconds no longer waits on a host that has only just
+started. Readings, entities, settings and MQTT topics are unchanged. See the
+[0.9.1 notes](docs/releases/0.9.1.md).
 
 ## Version 0.9.0
 
